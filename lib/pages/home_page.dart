@@ -1,7 +1,13 @@
+import 'package:comfomed/pages/ai_chat_page.dart';
 import 'package:comfomed/pages/doctors_page.dart';
 import 'package:comfomed/pages/find_page.dart';
+import 'package:comfomed/pages/profile_page.dart';
+import 'package:comfomed/pages/savat_page.dart';
+import 'package:comfomed/pages/shifoxonalar_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
+
+import 'chat_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -12,6 +18,7 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   int _currentIndex = 0;
+
 
   final List<Doctor> _doctors = [
     Doctor(
@@ -56,23 +63,71 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _buildHeader(),
-              _buildSearchBar(),
-              _buildCategories(context),
-              _buildBanner(),
-              _buildTopDoctors(),
-              _buildHealthArticles(),
-              const SizedBox(height: 16),
-            ],
+      body: IndexedStack(
+        index: _currentIndex,
+        children: [
+          // ── Index 0: Home ──────────────────────────────────────────────────
+          SafeArea(
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildHeader(),
+                  _buildSearchBar(),
+                  _buildCategories(context),
+                  _buildBanner(),
+                  _buildTopDoctors(),
+                  _buildHealthArticles(),
+                  const SizedBox(height: 16),
+                ],
+              ),
+            ),
           ),
-        ),
+          // ── Index 1: Chat ──────────────────────────────────────────────────
+          const ChatPage(),
+          // ── Index 2: Schedule ─────────────────────────────────────────────
+          const AiChatPage(),
+          // ── Index 3: Schedule ─────────────────────────────────────────────
+          const DorilarPage(),
+          // ── Index 4: Profile ──────────────────────────────────────────────
+          const ProfilePage(),
+        ],
       ),
-      bottomNavigationBar: _buildBottomNav(),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _currentIndex,
+        onDestinationSelected: (i) => setState(() => _currentIndex = i),
+        backgroundColor: Colors.white,
+        elevation: 12,
+        indicatorColor: const Color(0xFFE1F5EE),
+        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.home_outlined, color: Color(0xFFAAAAAA)),
+            selectedIcon: Icon(Icons.home, color: Color(0xFF1D9E75)),
+            label: 'Bosh Sahifa',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.chat_bubble_outline, color: Color(0xFFAAAAAA)),
+            selectedIcon: Icon(Icons.chat_bubble, color: Color(0xFF1D9E75)),
+            label: 'Chat',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.smart_toy_outlined, color: Color(0xFFAAAAAA)),
+            selectedIcon: Icon(Icons.smart_toy, color: Color(0xFF1D9E75)),
+            label: 'Neo Ai',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.shopping_cart_outlined, color: Color(0xFFAAAAAA)),
+            selectedIcon: Icon(Icons.shopping_cart, color: Color(0xFF1D9E75)),
+            label: 'Savat',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.person_outline, color: Color(0xFFAAAAAA)),
+            selectedIcon: Icon(Icons.person, color: Color(0xFF1D9E75)),
+            label: 'Profil',
+          ),
+        ],
+      ),
     );
   }
 
@@ -85,7 +140,7 @@ class _HomePageState extends State<HomePage> {
         children: [
           Expanded(
             child: Text(
-              'Sog‘lig‘ingiz uchun eng to‘g‘ri yechimni toping',
+              "Sog'lig'ingiz uchun eng to'g'ri yechimni toping",
               style: const TextStyle(
                 fontSize: 23,
                 fontWeight: FontWeight.w700,
@@ -125,17 +180,14 @@ class _HomePageState extends State<HomePage> {
         ),
         padding: const EdgeInsets.symmetric(horizontal: 16),
         child: TextField(
-          // readOnly: true,
           onTap: () {
-            Navigator.push(context, MaterialPageRoute(builder: (context)=>FindDoctorsPage()));
+            Navigator.push(context,
+                MaterialPageRoute(builder: (context) => FindDoctorsPage()));
           },
           decoration: const InputDecoration(
             icon: Icon(Icons.search, color: Color(0xFFAAAAAA), size: 20),
             hintText: 'Shifokorlani qidirish...',
-            hintStyle: TextStyle(
-              color: Color(0xFFAAAAAA),
-              fontSize: 14,
-            ),
+            hintStyle: TextStyle(color: Color(0xFFAAAAAA), fontSize: 14),
             border: InputBorder.none,
           ),
         ),
@@ -162,7 +214,6 @@ class _HomePageState extends State<HomePage> {
 
           return GestureDetector(
             onTap: () {
-              // Har bir indexga qarab sahifaga o'tish
               if (index == 0) {
                 Navigator.push(
                   context,
@@ -196,46 +247,43 @@ class _HomePageState extends State<HomePage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'Oilangiz sog‘lig‘ini\nerta himoya qiling',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w700,
-                      color: Color(0xFF085041),
-                      height: 1.3,
-                    ),
-                  ),
-                  const SizedBox(height: 30),
-                  ElevatedButton(
-                    onPressed: () {},
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF0F6E56),
-                      foregroundColor: Colors.white,
-                      shape: const StadiumBorder(),
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 20, vertical: 10),
-                      elevation: 0,
-                    ),
-                    child: const Text(
-                      'Batafsil ma’lumot',
-                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
-                    ),
-                  ),
-                ],
+              const Text(
+              "Oilangiz sog'lig'ini\nerta himoya qiling",
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                  color: Color(0xFF085041),
+                  height: 1.3,
+                ),
               ),
-            ),
-            Container(
-              width: 140,
-              height: 140,
-              // decoration: const BoxDecoration(
-              //   color: Color(0xFF9FE1CB),
-              //   shape: BoxShape.circle,
-              // ),
-              child: Image.asset("assets/images/img.png"),
+              const SizedBox(height: 30),
+              ElevatedButton(
+                onPressed: () {},
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF0F6E56),
+                  foregroundColor: Colors.white,
+                  shape: const StadiumBorder(),
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 20, vertical: 10),
+                  elevation: 0,
+                ),
+                child: const Text(
+                    "Batafsil ma'lumot",
+                    style:
+                    TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
+              ),
             ),
           ],
         ),
       ),
+      Container(
+        width: 140,
+        height: 140,
+        child: Image.asset("assets/images/img.png"),
+      ),
+      ],
+    ),
+    ),
     );
   }
 
@@ -248,41 +296,44 @@ class _HomePageState extends State<HomePage> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
-                'Eng yaxshi shifokorlar',
-                style: TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w700,
-                  color: Color(0xFF1A1A1A),
-                ),
-              ),
-              GestureDetector(
-                onTap: (){
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => TopDoctorPage(),));
-                },
-                child: Text(
-                  'Barchasini ko‘rish',
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: const Color(0xFF1D9E75),
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ),
-            ],
+            const Text(
+            'Eng yaxshi shifokorlar',
+            style: TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.w700,
+              color: Color(0xFF1A1A1A),
+            ),
           ),
-        ),
-        SizedBox(
-          height: 160,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            itemCount: _doctors.length,
-            separatorBuilder: (_, __) => const SizedBox(width: 12),
-            itemBuilder: (context, i) => _DoctorCard(doctor: _doctors[i]),
+          GestureDetector(
+            onTap: () {
+              Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => TopDoctorPage()));
+            },
+            child: Text(
+              "Barchasini ko'rish",
+              style: TextStyle(
+              fontSize: 13,
+              color: const Color(0xFF1D9E75),
+              fontWeight: FontWeight.w500,
+            ),
           ),
         ),
       ],
+    ),
+    ),
+    SizedBox(
+    height: 160,
+    child: ListView.separated(
+    scrollDirection: Axis.horizontal,
+    padding: const EdgeInsets.symmetric(horizontal: 20),
+    itemCount: _doctors.length,
+    separatorBuilder: (_, __) => const SizedBox(width: 12),
+    itemBuilder: (context, i) => _DoctorCard(doctor: _doctors[i]),
+    ),
+    ),
+    ],
     );
   }
 
@@ -295,67 +346,147 @@ class _HomePageState extends State<HomePage> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
-                'Tibbiy maslahatlar',
-                style: TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w700,
-                  color: Color(0xFF1A1A1A),
-                ),
-              ),
-              Text(
-                'Barchasini ko‘rish',
-                style: TextStyle(
-                  fontSize: 13,
-                  color: const Color(0xFF1D9E75),
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            ],
+            const Text(
+            'Tibbiy maslahatlar',
+            style: TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.w700,
+              color: Color(0xFF1A1A1A),
+            ),
           ),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: _ArticleCard(
-            title: 'Oila salomatligi uchun eng yaxshi 5 ta vitamin',
-            readTime: '3 min read',
-            category: 'Health tips',
-            image: "assets/images/dori.png",
-          ),
-        ),
-        const SizedBox(height: 10),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: _ArticleCard(
-            title: 'Immunitetni tabiiy ravishda oshirish usullari',
-            readTime: '5 min read',
-            category: 'Wellness',
-            image: "assets/images/dori2.png",
+          Text(
+            "Barchasini ko'rish",
+            style: TextStyle(
+            fontSize: 13,
+            color: const Color(0xFF1D9E75),
+            fontWeight: FontWeight.w500,
           ),
         ),
       ],
+    ),
+    ),
+    Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 20),
+    child: _ArticleCard(
+    title: 'Oila salomatligi uchun eng yaxshi 5 ta vitamin',
+    readTime: '3 min read',
+    category: 'Health tips',
+    image: "assets/images/dori.png",
+    ),
+    ),
+    const SizedBox(height: 10),
+    Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 20),
+    child: _ArticleCard(
+    title: 'Immunitetni tabiiy ravishda oshirish usullari',
+    readTime: '5 min read',
+    category: 'Wellness',
+    image: "assets/images/dori2.png",
+    ),
+    ),
+    ],
     );
   }
+}
 
-  // ─── Bottom Navigation ─────────────────────────────────────────────────────
-  Widget _buildBottomNav() {
-    return BottomNavigationBar(
-      currentIndex: _currentIndex,
-      onTap: (i) => setState(() => _currentIndex = i),
-      selectedItemColor: const Color(0xFF1D9E75),
-      unselectedItemColor: const Color(0xFFAAAAAA),
-      showUnselectedLabels: true,
-      type: BottomNavigationBarType.fixed,
+// ─── Placeholder Pages ─────────────────────────────────────────────────────
+
+class _ChatPage extends StatelessWidget {
+  const _ChatPage();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Scaffold(
       backgroundColor: Colors.white,
-      elevation: 12,
-      selectedLabelStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.w500),
-      unselectedLabelStyle: const TextStyle(fontSize: 11),
-      items: const [
-        BottomNavigationBarItem(icon: Icon(Icons.home_outlined), activeIcon: Icon(Icons.home), label: 'Home'),
-        BottomNavigationBarItem(icon: Icon(Icons.chat_bubble_outline), activeIcon: Icon(Icons.chat_bubble), label: 'Chat'),
-        BottomNavigationBarItem(icon: Icon(Icons.calendar_today_outlined), activeIcon: Icon(Icons.calendar_today), label: 'Schedule'),
-        BottomNavigationBarItem(icon: Icon(Icons.person_outline), activeIcon: Icon(Icons.person), label: 'Profile'),
-      ],
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.chat_bubble_outline, size: 64, color: Color(0xFF1D9E75)),
+            SizedBox(height: 16),
+            Text(
+              'Chat',
+              style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.w700,
+                color: Color(0xFF1A1A1A),
+              ),
+            ),
+            SizedBox(height: 8),
+            Text(
+              'Shifokor bilan muloqot qiling',
+              style: TextStyle(fontSize: 14, color: Color(0xFFAAAAAA)),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _SchedulePage extends StatelessWidget {
+  const _SchedulePage();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Scaffold(
+      backgroundColor: Colors.white,
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.calendar_today_outlined,
+                size: 64, color: Color(0xFF1D9E75)),
+            SizedBox(height: 16),
+            Text(
+              'Jadval',
+              style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.w700,
+                color: Color(0xFF1A1A1A),
+              ),
+            ),
+            SizedBox(height: 8),
+            Text(
+              'Navbatlaringizni kuzating',
+              style: TextStyle(fontSize: 14, color: Color(0xFFAAAAAA)),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ProfilePage extends StatelessWidget {
+  const _ProfilePage();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Scaffold(
+      backgroundColor: Colors.white,
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.person_outline, size: 64, color: Color(0xFF1D9E75)),
+            SizedBox(height: 16),
+            Text(
+              'Profil',
+              style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.w700,
+                color: Color(0xFF1A1A1A),
+              ),
+            ),
+            SizedBox(height: 8),
+            Text(
+              'Shaxsiy ma\'lumotlaringiz',
+              style: TextStyle(fontSize: 14, color: Color(0xFFAAAAAA)),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -379,7 +510,7 @@ class Doctor {
     required this.initials,
     required this.color,
     required this.bgColor,
-    this.image
+    this.image,
   });
 }
 
@@ -406,10 +537,7 @@ class _CategoryItem extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           label,
-          style: const TextStyle(
-            fontSize: 12,
-            color: Color(0xFF666666),
-          ),
+          style: const TextStyle(fontSize: 12, color: Color(0xFF666666)),
         ),
       ],
     );
@@ -424,64 +552,64 @@ class _DoctorCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 116,
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFEEEEEE), width: 1),
-      ),
-      padding: const EdgeInsets.all(12),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          // Avatar
-          CircleAvatar(
-            radius: 26,
-            backgroundColor: doctor.bgColor,
-            backgroundImage: AssetImage(doctor.initials),
-          ),
-          const SizedBox(height: 8),
-          // Name
-          Text(
-            doctor.name,
-            textAlign: TextAlign.center,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w600,
-              color: Color(0xFF1A1A1A),
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(context,
+            MaterialPageRoute(builder: (context) => DoctorDetailPage()));
+      },
+      child: Container(
+        width: 116,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: const Color(0xFFEEEEEE), width: 1),
+        ),
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            CircleAvatar(
+              radius: 26,
+              backgroundColor: doctor.bgColor,
+              backgroundImage: AssetImage(doctor.initials),
             ),
-          ),
-          const SizedBox(height: 2),
-          // Specialty
-          Text(
-            doctor.specialty,
-            style: const TextStyle(
-              fontSize: 10,
-              color: Color(0xFFAAAAAA),
-            ),
-          ),
-          const SizedBox(height: 6),
-          // Rating
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Icon(Icons.star, color: Color(0xFFEF9F27), size: 12),
-              const SizedBox(width: 2),
-              Text(
-                doctor.rating.toString(),
-                style: const TextStyle(fontSize: 10, color: Color(0xFF555555)),
+            const SizedBox(height: 8),
+            Text(
+              doctor.name,
+              textAlign: TextAlign.center,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                color: Color(0xFF1A1A1A),
               ),
-            ],
-          ),
-          const SizedBox(height: 2),
-          Text(
-            doctor.distance,
-            style: const TextStyle(fontSize: 10, color: Color(0xFFAAAAAA)),
-          ),
-        ],
+            ),
+            const SizedBox(height: 2),
+            Text(
+              doctor.specialty,
+              style: const TextStyle(fontSize: 10, color: Color(0xFFAAAAAA)),
+            ),
+            const SizedBox(height: 6),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Icon(Icons.star, color: Color(0xFFEF9F27), size: 12),
+                const SizedBox(width: 2),
+                Text(
+                  doctor.rating.toString(),
+                  style: const TextStyle(
+                      fontSize: 10, color: Color(0xFF555555)),
+                ),
+              ],
+            ),
+            const SizedBox(height: 2),
+            Text(
+              doctor.distance,
+              style: const TextStyle(fontSize: 10, color: Color(0xFFAAAAAA)),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -511,7 +639,6 @@ class _ArticleCard extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       child: Row(
         children: [
-          // Thumbnail
           Container(
             clipBehavior: Clip.antiAlias,
             width: 64,
@@ -520,10 +647,9 @@ class _ArticleCard extends StatelessWidget {
               color: const Color(0xFF9FE1CB),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Image.asset(image, fit: BoxFit.cover,)
+            child: Image.asset(image, fit: BoxFit.cover),
           ),
           const SizedBox(width: 14),
-          // Text
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

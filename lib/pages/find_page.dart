@@ -1,3 +1,4 @@
+import 'package:comfomed/pages/shifoxonalar_page.dart';
 import 'package:flutter/material.dart';
 
 // ─── Models ────────────────────────────────────────────────────────────────
@@ -97,15 +98,15 @@ class _FindDoctorsPageState extends State<FindDoctorsPage> {
           children: [
             _buildSearchBar(),
             const SizedBox(height: 24),
-            _buildSectionTitle('Category'),
+            _buildSectionTitle('Kategoriya'),
             const SizedBox(height: 16),
             _buildCategories(),
             const SizedBox(height: 24),
-            _buildSectionTitle('Recommended Doctors'),
+            _buildSectionTitle('Tavsiya etilgan shifokorlar'),
             const SizedBox(height: 14),
             _buildRecommendedCard(),
             const SizedBox(height: 24),
-            _buildSectionTitle('Your Recent Doctors'),
+            _buildSectionTitle('Sizning so‘nggi shifokorlaringiz'),
             const SizedBox(height: 14),
             _buildRecentDoctors(),
             const SizedBox(height: 24),
@@ -240,92 +241,97 @@ class _FindDoctorsPageState extends State<FindDoctorsPage> {
   // ── Recommended Doctor Card ────────────────────────────────────────────
   Widget _buildRecommendedCard() {
     final doc = recommendedDoctor;
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.08),
-            blurRadius: 14,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          // Image
-          ClipRRect(
-            borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(16),
-              bottomLeft: Radius.circular(16),
+    return GestureDetector(
+      onTap: (){
+        Navigator.push(context, MaterialPageRoute(builder: (context)=>DoctorDetailPage()));
+      },
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.08),
+              blurRadius: 14,
+              offset: const Offset(0, 4),
             ),
-            child: Image.network(
-              doc.imageUrl,
-              width: 110,
-              height: 110,
-              fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) => _avatarPlaceholder(110),
-            ),
-          ),
-
-          // Info
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    doc.name,
-                    style: const TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                      color: Color(0xFF1A1A1A),
-                    ),
-                  ),
-                  const SizedBox(height: 3),
-                  Text(
-                    doc.specialty,
-                    style: const TextStyle(
-                      fontSize: 13,
-                      color: Color(0xFFAAAAAA),
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  Row(
-                    children: [
-                      const Icon(Icons.star_rounded,
-                          color: Color(0xFF1D9E75), size: 16),
-                      const SizedBox(width: 4),
-                      Text(
-                        doc.rating.toStringAsFixed(1),
-                        style: const TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
-                          color: Color(0xFF1D9E75),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 6),
-                  Row(
-                    children: [
-                      const Icon(Icons.location_on_outlined,
-                          color: Color(0xFFAAAAAA), size: 14),
-                      const SizedBox(width: 4),
-                      Text(
-                        doc.distance,
-                        style: const TextStyle(
-                            fontSize: 12, color: Color(0xFFAAAAAA)),
-                      ),
-                    ],
-                  ),
-                ],
+          ],
+        ),
+        child: Row(
+          children: [
+            // Image
+            ClipRRect(
+              borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(16),
+                bottomLeft: Radius.circular(16),
+              ),
+              child: Image.network(
+                doc.imageUrl,
+                width: 110,
+                height: 110,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => _avatarPlaceholder(110),
               ),
             ),
-          ),
-        ],
+
+            // Info
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      doc.name,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFF1A1A1A),
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      doc.specialty,
+                      style: const TextStyle(
+                        fontSize: 13,
+                        color: Color(0xFFAAAAAA),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    Row(
+                      children: [
+                        const Icon(Icons.star_rounded,
+                            color: Color(0xFF1D9E75), size: 16),
+                        const SizedBox(width: 4),
+                        Text(
+                          doc.rating.toStringAsFixed(1),
+                          style: const TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                            color: Color(0xFF1D9E75),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    Row(
+                      children: [
+                        const Icon(Icons.location_on_outlined,
+                            color: Color(0xFFAAAAAA), size: 14),
+                        const SizedBox(width: 4),
+                        Text(
+                          doc.distance,
+                          style: const TextStyle(
+                              fontSize: 12, color: Color(0xFFAAAAAA)),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

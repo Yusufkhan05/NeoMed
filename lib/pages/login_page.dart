@@ -214,8 +214,9 @@ class _LoginPageState extends State<LoginPage> {
                                               Navigator.push(context, MaterialPageRoute(builder: (context)=>HomePage()));
                                             },
                                             child: Text(
-                                              "Bosh sahifaga o‘tish",
-                                              style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                                              "Bosh sahifa",
+                                              style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold,),
+                                              textAlign: TextAlign.center,
                                             ),
                                           ),
                                         ),
