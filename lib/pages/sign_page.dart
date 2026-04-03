@@ -51,7 +51,7 @@ class _SignPageState extends State<SignPage> {
                     Navigator.push(context, MaterialPageRoute(builder: (context)=>ProfileSignPage()));
                   },
                   child: Text(
-                    "Sign up",
+                    "Ro'yxatdan o'tish",
                     style: TextStyle(color: Color(0xFF199A8E)),
                   ),
                 ),

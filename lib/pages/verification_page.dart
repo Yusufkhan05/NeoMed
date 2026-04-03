@@ -78,14 +78,14 @@ class _VerificationPageState extends State<VerificationPage> {
           children: [
             SizedBox(height: 20),
             Text(
-              "Enter Verification Code",
+              "Tasdiqlash kodini kiriting",
               style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
             ),
             SizedBox(height: 10),
             RichText(
               text: TextSpan(
                 children: [
-                  TextSpan(text: "Enter code that we have sent to your number ", style: TextStyle(color: Colors.grey)),
+                  TextSpan(text: "Raqamingizga yuborgan kodni kiriting ", style: TextStyle(color: Colors.grey)),
                   TextSpan(text: widget.text, style: TextStyle(color: Colors.black)),
                 ],
               ),
@@ -127,7 +127,7 @@ class _VerificationPageState extends State<VerificationPage> {
                   }
                 },
                 child: Text(
-                  "Verify",
+                  "Tasdiqlash",
                   style: TextStyle(color: Colors.white),
                 ),
                 style: ElevatedButton.styleFrom(
@@ -144,11 +144,11 @@ class _VerificationPageState extends State<VerificationPage> {
                 text: TextSpan(
                   children: [
                     TextSpan(
-                      text: "Didn’t receive the code? ",
+                      text: "Kod kelmadimi? ",
                       style: TextStyle(color: Colors.black.withOpacity(0.5)),
                     ),
                     TextSpan(
-                      text: "Resend",
+                      text: "Qayta yuborish",
                       style: TextStyle(color: Color(0xFF199A8E)),
                     ),
                   ],

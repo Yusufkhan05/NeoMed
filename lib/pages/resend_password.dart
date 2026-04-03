@@ -53,12 +53,12 @@ class _ResendPasswordState extends State<ResendPassword> {
           children: [
             SizedBox(height: 20),
             Text(
-              "Forgot Your Password?",
+              "Paro'lni unutdingizmi?",
               style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
             ),
             SizedBox(height: 10),
             Text(
-              "Enter your email or your phone number, we will send you confirmation code", style: TextStyle(color: Colors.grey),
+              "Elektron pochtangizni yoki telefon raqamingizni kiriting, biz sizga tasdiqlash kodini yuboramiz", style: TextStyle(color: Colors.grey),
             ),
             Form(
               key: key,
@@ -193,7 +193,7 @@ class _ResendPasswordState extends State<ResendPassword> {
                                         ),
                                         SizedBox(height: 40,),
                                         Text(
-                                          "Success",
+                                          "Muvaffaqiyatli kirildi",
                                           style: TextStyle(
                                             fontSize: 20,
                                             fontWeight: FontWeight.bold,
@@ -201,7 +201,7 @@ class _ResendPasswordState extends State<ResendPassword> {
                                         ),
                                         SizedBox(height: 10,),
                                         Text(
-                                          "You have successfully reset your password.",
+                                          "Siz parolingizni muvaffaqiyatli tikladingiz",
                                           textAlign: TextAlign.center,
                                         ),
                                         SizedBox(height: 25,),

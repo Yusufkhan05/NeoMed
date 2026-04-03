@@ -190,7 +190,7 @@ class _LoginPageState extends State<LoginPage> {
                                         ),
                                         SizedBox(height: 40,),
                                         Text(
-                                          "Welcome Back",
+                                          "Xush kelibsiz",
                                           style: TextStyle(
                                             fontSize: 20,
                                             fontWeight: FontWeight.bold,
@@ -198,7 +198,7 @@ class _LoginPageState extends State<LoginPage> {
                                         ),
                                         SizedBox(height: 10,),
                                         Text(
-                                          "Once again you login succerfully into medidoc app",
+                                          "Siz yana NeoMed ilovasiga muvaffaqiyatli kirdingiz",
                                           textAlign: TextAlign.center,
                                         ),
                                         SizedBox(height: 25,),
@@ -214,7 +214,7 @@ class _LoginPageState extends State<LoginPage> {
                                               Navigator.push(context, MaterialPageRoute(builder: (context)=>HomePage()));
                                             },
                                             child: Text(
-                                              "Go to home",
+                                              "Bosh sahifaga o‘tish",
                                               style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
                                             ),
                                           ),
@@ -260,7 +260,7 @@ class _LoginPageState extends State<LoginPage> {
                     style: TextStyle(color: Colors.grey),
                   ),
                   TextSpan(
-                    text: " Sign Up",
+                    text: " Ro'yxatdan o'tish",
                     style: TextStyle(
                       color: Color(0xFF199A8E),
                       // decoration: TextDecoration.underline,
@@ -289,7 +289,7 @@ class _LoginPageState extends State<LoginPage> {
                     Image.asset("assets/images/Google.png"),
                     SizedBox(width: 40),
                     Text(
-                      "Sign in with Google",
+                      "Google orqali ro'yxatdan o'tish",
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         color: Colors.black,
@@ -313,7 +313,7 @@ class _LoginPageState extends State<LoginPage> {
                     Image.asset("assets/images/Apple.png"),
                     SizedBox(width: 40),
                     Text(
-                      "Sign in with Apple",
+                      "Aplle orqali ro'yxatdan o'tish",
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         color: Colors.black,
@@ -337,7 +337,7 @@ class _LoginPageState extends State<LoginPage> {
                     Image.asset("assets/images/Facebook.png"),
                     SizedBox(width: 40),
                     Text(
-                      "Sign in with Facebook",
+                      "Facebook orqali ro'yxatdan o'tish",
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         color: Colors.black,

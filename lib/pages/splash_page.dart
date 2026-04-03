@@ -39,7 +39,7 @@ class _DoctorPageState extends State<DoctorPage> {
   List<Rasmlar> list = [
     Rasmlar(image: "assets/images/doctor1.png"),
     Rasmlar(image: "assets/images/doctor2.png", title: "To’liq Suniy Intelekt tavsiyalari(Integratsiya)"),
-    Rasmlar(image: "assets/images/doctor3.png", title: "Get connect our Online Consultation"),
+    Rasmlar(image: "assets/images/doctor3.png", title: "Bizning onlayn konsultatsiyamizga ulaning"),
   ];
 
   PageController pageController = PageController();

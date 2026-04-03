@@ -29,7 +29,7 @@ class _ProfileSignPageState extends State<ProfileSignPage> {
           icon: Icon(Icons.arrow_back_ios_new),
         ),
         title: Text(
-          "Sign in",
+          "Ro'xatdan o'tish",
           style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
         ),
         centerTitle: true,
@@ -140,13 +140,13 @@ class _ProfileSignPageState extends State<ProfileSignPage> {
                         setState(() {
                           isValid1 = false;
                         });
-                        return 'Parolni kiriting';
+                        return "Paro'lni kiriting";
                       }
                       if (value.length <= 7) {
                         setState(() {
                           isValid1 = false;
                         });
-                        return "parol sakkizta belgidan iborat bolishi kerak";
+                        return "Paro'l sakkizta belgidan iborat bolishi kerak";
                       } else {
                         setState(() {
                           isValid1 = true;
@@ -181,7 +181,7 @@ class _ProfileSignPageState extends State<ProfileSignPage> {
                           });
                         },
                       ),
-                      hintText: "Parolni kiriting",
+                      hintText: "Paro'lni kiriting",
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(30),
                       ),
@@ -343,7 +343,7 @@ class _ProfileSignPageState extends State<ProfileSignPage> {
                             }
                           : null,
                       child: Text(
-                        "Sign in",
+                        "Ro'yxatdan o'tish",
                         style: TextStyle(
                           color: Colors.white,
                           fontWeight: FontWeight.bold,
@@ -360,7 +360,7 @@ class _ProfileSignPageState extends State<ProfileSignPage> {
                           style: TextStyle(color: Colors.grey),
                         ),
                         TextSpan(
-                          text: " Sign Up",
+                          text: " Ro'yxatdan o'tish",
                           style: TextStyle(
                             color: Color(0xFF199A8E),
                             // decoration: TextDecoration.underline,

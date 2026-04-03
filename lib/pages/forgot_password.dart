@@ -51,12 +51,12 @@ class _ForgotPasswordState extends State<ForgotPassword> {
           children: [
             SizedBox(height: 20),
             Text(
-              "Forgot Your Password?",
+              "Parolingizni unutdingizmi?",
               style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
             ),
             SizedBox(height: 10),
             Text(
-              "Enter your email or your phone number, we will send you confirmation code", style: TextStyle(color: Colors.grey),
+              "Elektron pochtangizni yoki telefon raqamingizni kiriting, biz sizga tasdiqlash kodini yuboramiz", style: TextStyle(color: Colors.grey),
             ),
             SizedBox(height: 25),
             Container(
@@ -252,7 +252,7 @@ class _ForgotPasswordState extends State<ForgotPassword> {
                   }
                 },
                 child: Text(
-                  "Reset Password",
+                  "Paro'lni yangilash",
                   style: TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
