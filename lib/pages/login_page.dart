@@ -211,7 +211,7 @@ class _LoginPageState extends State<LoginPage> {
                                                 backgroundColor: Color(0xFF199A8E)
                                             ),
                                             onPressed: () {
-                                              Navigator.push(context, MaterialPageRoute(builder: (context)=>HomePage()));
+                                              Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context)=>HomePage()), (route) => false, );
                                             },
                                             child: Text(
                                               "Bosh sahifa",

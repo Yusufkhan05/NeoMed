@@ -92,7 +92,7 @@ class _DoctorPageState extends State<DoctorPage> {
                           if(index<=1){
                             pageController.jumpToPage(currentPage+1);
                           }else{
-                            Navigator.push(context, MaterialPageRoute(builder: (context)=>SignPage()));
+                            Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context)=>SignPage()), (route) => false, );
                           }
                         }, icon: Icon(Icons.arrow_forward, color: Colors.white,)),
                       ),
